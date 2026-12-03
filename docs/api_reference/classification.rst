@@ -58,6 +58,7 @@ Dictionary-based
     :template: class.rst
 
     BOSSEnsemble
+    BOSSVS
     ContractableBOSS
     IndividualBOSS
     IndividualTDE

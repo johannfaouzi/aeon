@@ -3,6 +3,7 @@
 __all__ = [
     "IndividualBOSS",
     "BOSSEnsemble",
+    "BOSSVS",
     "ContractableBOSS",
     "TemporalDictionaryEnsemble",
     "IndividualTDE",
@@ -15,6 +16,7 @@ __all__ = [
 ]
 
 from aeon.classification.dictionary_based._boss import BOSSEnsemble, IndividualBOSS
+from aeon.classification.dictionary_based._bossvs import BOSSVS
 from aeon.classification.dictionary_based._cboss import ContractableBOSS
 from aeon.classification.dictionary_based._mrseql import MrSEQLClassifier
 from aeon.classification.dictionary_based._mrsqm import MrSQMClassifier
