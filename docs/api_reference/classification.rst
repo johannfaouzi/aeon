@@ -65,6 +65,7 @@ Dictionary-based
     MrSQMClassifier
     MUSE
     REDCOMETS
+    SAXVSM
     TemporalDictionaryEnsemble
     WEASEL
     WEASEL_V2

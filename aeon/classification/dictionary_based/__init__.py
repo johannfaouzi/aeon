@@ -10,6 +10,7 @@ __all__ = [
     "WEASEL_V2",
     "MUSE",
     "REDCOMETS",
+    "SAXVSM",
     "MrSQMClassifier",
     "MrSEQLClassifier",
 ]
@@ -20,6 +21,7 @@ from aeon.classification.dictionary_based._mrseql import MrSEQLClassifier
 from aeon.classification.dictionary_based._mrsqm import MrSQMClassifier
 from aeon.classification.dictionary_based._muse import MUSE
 from aeon.classification.dictionary_based._redcomets import REDCOMETS
+from aeon.classification.dictionary_based._saxvsm import SAXVSM
 from aeon.classification.dictionary_based._tde import (
     IndividualTDE,
     TemporalDictionaryEnsemble,
