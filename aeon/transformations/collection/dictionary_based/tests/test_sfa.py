@@ -7,6 +7,9 @@ import pytest
 
 from aeon.datasets import load_unit_test
 from aeon.transformations.collection.dictionary_based import SFA, SFAFast, SFAWhole
+from aeon.transformations.collection.dictionary_based._sfa_fast import (
+    remove_repeating_words,
+)
 
 
 @pytest.mark.parametrize(
@@ -249,6 +252,31 @@ def test_sfa_fast_transform_after_fit():
         and np.all(x.indptr == y.indptr)
         and np.allclose(x.data, y.data)
     )
+
+
+def test_sfa_fast_numerosity_reduction():
+    """Numerosity reduction removes every repeat of a word, not every other one."""
+    words = np.array([[5, 5, 5, 5, 7, 7, 3, 5, 5]], dtype=np.uint32)
+    expected = [[5, 0, 0, 0, 7, 0, 3, 5, 0]]
+    np.testing.assert_array_equal(remove_repeating_words(words.copy()), expected)
+    # Removing the repeats twice gives the same words
+    np.testing.assert_array_equal(
+        remove_repeating_words(remove_repeating_words(words.copy())), expected
+    )
+
+    # Each run of identical (non-zero) words is counted once in the bags
+    X_train, _ = load_unit_test(split="train")
+    sfa = SFAFast(word_length=4, window_size=8, save_words=True)
+    sfa.fit_transform(X_train)
+    first_of_run = np.ones_like(sfa.words, dtype=bool)
+    first_of_run[:, 1:] = sfa.words[:, 1:] != sfa.words[:, :-1]
+    expected_counts = np.sum(first_of_run & (sfa.words != 0), axis=1)
+
+    sfa = SFAFast(word_length=4, window_size=8, remove_repeat_words=True)
+    bags = sfa.fit_transform(X_train)
+    np.testing.assert_array_equal(np.asarray(bags.sum(axis=1)).ravel(), expected_counts)
+    bags = sfa.transform(X_train)
+    np.testing.assert_array_equal(np.asarray(bags.sum(axis=1)).ravel(), expected_counts)
 
 
 @pytest.mark.parametrize(

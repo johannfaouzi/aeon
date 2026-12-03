@@ -1040,11 +1040,14 @@ def remove_repeating_words(words):
     for i in range(words.shape[0]):
         last_word = 0
         for j in range(words.shape[1]):
-            if last_word == words[i, j]:
+            word = words[i, j]
+            if last_word == word:
                 # We encode the repeated words as 0 and remove them
-                # This is implementged using np.nonzero in numba. Thus must be 0
+                # This is implemented using np.nonzero in numba. Thus must be 0
                 words[i, j] = 0
-            last_word = words[i, j]
+            # Compare with the word of the previous window, not with the 0 that
+            # may have replaced it, so that every repeat of a word is removed.
+            last_word = word
 
     return words
 
